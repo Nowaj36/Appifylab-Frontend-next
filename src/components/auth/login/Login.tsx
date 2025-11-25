@@ -3,10 +3,12 @@ import { fetcher } from "@/lib/fetcher";
 import Cookies from "js-cookie";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
 const Login = () => {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -27,6 +29,7 @@ const Login = () => {
       // Save token in cookie for 7 days
       Cookies.set("token", res.accessToken, { expires: 7 });
       toast.success("Login Successful");
+      router.push("/feed");
     } catch (err: any) {
       setError(err.message || "Login failed");
       toast.error("Invalid credentials");
