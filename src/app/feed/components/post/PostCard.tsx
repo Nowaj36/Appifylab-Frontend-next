@@ -62,7 +62,7 @@ export default function PostCard({ post }: { post: PostType }) {
       {post.imageUrl && (
         <div className="rounded-xl overflow-hidden mb-4">
           <Image
-            src={`appifylab-backend-nest-production.up.railway.app${post.imageUrl}`}
+            src={`http://localhost:5000${post.imageUrl}`}
             alt="post image"
             width={400}
             height={300}
